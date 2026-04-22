@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specific Heat Capacity & Boyle's Law — Knowledge Organiser</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f3;color:#1a1a1a;font-size:15px;line-height:1.6}
+.app{max-width:860px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:22px;font-weight:600;margin-bottom:4px}
+h2{font-size:17px;font-weight:600;margin-bottom:10px}
+h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.subtitle{font-size:13px;color:#666;margin-bottom:20px}
+
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.nb{padding:7px 15px;font-size:13px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#555;cursor:pointer;font-family:inherit}
+.nb:hover{background:#f0f0f0}
+.nb.on{background:#1a56db;color:#fff;border-color:#1a56db}
+
+.pg{display:none}.pg.on{display:block}
+
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1rem 1.2rem;margin-bottom:12px}
+.card-blue{border-left:4px solid #3b82f6}
+.card-teal{border-left:4px solid #14b8a6}
+.card-purple{border-left:4px solid #8b5cf6}
+.card-amber{border-left:4px solid #f59e0b}
+.card-red{border-left:4px solid #ef4444}
+.card-green{border-left:4px solid #22c55e}
+.card-coral{border-left:4px solid #f97316}
+.card-pink{border-left:4px solid #ec4899}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+.bdg{display:inline-block;padding:2px 10px;border-radius:6px;font-size:12px;font-weight:600;margin-bottom:8px}
+.bdg-blue{background:#dbeafe;color:#1e40af}
+.bdg-teal{background:#ccfbf1;color:#0f766e}
+.bdg-purple{background:#ede9fe;color:#6d28d9}
+.bdg-amber{background:#fef3c7;color:#92400e}
+.bdg-red{background:#fee2e2;color:#991b1b}
+.bdg-green{background:#dcfce7;color:#166534}
+.bdg-coral{background:#ffedd5;color:#9a3412}
+.bdg-pink{background:#fce7f3;color:#9d174d}
+
+.fbox{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:17px;font-weight:700;text-align:center;margin:8px 0;color:#1a1a1a}
+.fbox-sm{background:#f3f4f6;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:700;text-align:center;margin:6px 0;color:#1a1a1a}
+
+.row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid #f0f0f0}
+.row:last-child{border-bottom:none}
+.tm{font-weight:600;font-size:13px;min-width:155px;flex-shrink:0}
+.df{font-size:13px;color:#444;line-height:1.5}
+
+.st{font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;margin-top:20px}
+
+.divider{border:none;border-top:3px solid #e0e0e0;margin:28px 0}
+
+.warn{background:#fee2e2;border-left:4px solid #ef4444;border-radius:0 8px 8px 0;padding:9px 13px;font-size:13px;color:#991b1b;margin-top:10px;line-height:1.5}
+.info{background:#dbeafe;border-left:4px solid #3b82f6;border-radius:0 8px 8px 0;padding:9px 13px;font-size:13px;color:#1e40af;margin-top:10px;line-height:1.5}
+.success{background:#dcfce7;border-left:4px solid #22c55e;border-radius:0 8px 8px 0;padding:9px 13px;font-size:13px;color:#166534;margin-top:10px;line-height:1.5}
+.amber-box{background:#fef3c7;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:9px 13px;font-size:13px;color:#92400e;margin-top:10px;line-height:1.5}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 10px;font-weight:600;border-bottom:2px solid #e0e0e0;background:#f9f9f9}
+td{padding:7px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+
+.si{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1rem 1.2rem;margin-bottom:10px}
+.ss{font-size:14px;margin-bottom:12px;line-height:1.55}
+.sbs{display:flex;gap:8px;flex-wrap:wrap}
+.sb{padding:7px 18px;font-size:13px;border:1px solid #ccc;border-radius:8px;background:#f9f9f9;color:#555;cursor:pointer;font-family:inherit;font-weight:500}
+.sb:hover{background:#f0f0f0}
+.sg{background:#16a34a;color:#fff;border-color:#16a34a}
+.sam{background:#d97706;color:#fff;border-color:#d97706}
+.sr{background:#dc2626;color:#fff;border-color:#dc2626}
+
+.qb{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1rem 1.2rem;margin-bottom:14px}
+.qt{font-size:14px;margin-bottom:12px;line-height:1.55}
+.ob{display:block;width:100%;text-align:left;padding:8px 14px;margin-bottom:6px;font-size:13px;border:1px solid #ddd;border-radius:8px;background:#f9f9f9;color:#1a1a1a;cursor:pointer;font-family:inherit}
+.ob:hover:not(:disabled){background:#f0f0f0}
+.ob:disabled{cursor:default}
+.oc{background:#dcfce7;color:#166534;border-color:#22c55e;font-weight:600}
+.ow{background:#fee2e2;color:#991b1b;border-color:#ef4444}
+.orc{background:#dcfce7;color:#166534;border-color:#22c55e}
+.fb{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:8px;line-height:1.5;display:none}
+.fb.on{display:block}
+.fbc{background:#dcfce7;color:#166534}
+.fbw{background:#fee2e2;color:#991b1b}
+
+.ci{width:100%;padding:8px 12px;font-size:14px;border:1px solid #ccc;border-radius:8px;background:#f9f9f9;margin:8px 0;font-family:inherit}
+.ci:focus{outline:2px solid #3b82f6;border-color:#3b82f6}
+.ckb{padding:8px 20px;font-size:13px;border:1px solid #ccc;border-radius:8px;background:#f9f9f9;color:#1a1a1a;cursor:pointer;font-family:inherit;font-weight:500}
+.ckb:hover{background:#f0f0f0}
+
+.ab{padding:10px 26px;font-size:14px;border:none;border-radius:8px;background:#1a56db;color:#fff;cursor:pointer;font-family:inherit;font-weight:600}
+.ab:hover{background:#1e40af}
+
+.tr2{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.tr2:last-child{border-bottom:none}
+.pill{padding:3px 11px;border-radius:20px;font-size:12px;font-weight:600}
+.pig{background:#dcfce7;color:#166534}
+.pia{background:#fef3c7;color:#92400e}
+.pir{background:#fee2e2;color:#991b1b}
+.stat-card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1rem;text-align:center}
+.stat-label{font-size:12px;color:#888;margin-bottom:6px}
+.stat-val{font-size:26px;font-weight:700}
+
+.topic-banner{background:#f3f4f6;border-radius:10px;padding:8px 16px;font-size:14px;font-weight:700;color:#1a1a1a;margin:20px 0 14px;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.dot-blue{background:#3b82f6}
+.dot-teal{background:#14b8a6}
+
+@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+@media print{.nav,.ab{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="nav">
+  <button class="nb on" onclick="sp('ko')">Knowledge Organiser</button>
+  <button class="nb" onclick="sp('sa')">Self-Assessment</button>
+  <button class="nb" onclick="sp('dq')">Diagnostic Questions</button>
+  <button class="nb" onclick="sp('cq')">Calculation Practice</button>
+  <button class="nb" onclick="bs();sp('sm')">My Summary</button>
+</div>
+
+<!-- ══════════════════════════ KNOWLEDGE ORGANISER ══════════════ -->
+<div class="pg on" id="pg-ko">
+<h1>Specific Heat Capacity &amp; Boyle's Law</h1>
+<p class="subtitle">Pearson Edexcel International GCSE Physics · Thermal Physics</p>
+
+<!-- ─────────────────── PART 1: SHC ─────────────── -->
+<div class="topic-banner"><span class="dot dot-blue"></span>Part 1 — Specific Heat Capacity</div>
+
+<div class="st">What is specific heat capacity?</div>
+<div class="card card-blue">
+  <span class="bdg bdg-blue">Definition</span>
+  <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:10px">The <strong>specific heat capacity (c)</strong> of a substance is the amount of <strong>energy required to raise the temperature of 1 kg of that substance by 1 °C</strong> (or 1 K). It tells us how much thermal energy a material can store per kilogram per degree.</p>
+  <div class="g2">
+    <div>
+      <div class="fbox" style="font-size:18px">Q = m × c × ΔT</div>
+      <div class="row" style="margin-top:4px"><span class="tm">Q</span><span class="df">Thermal energy transferred (J — joules)</span></div>
+      <div class="row"><span class="tm">m</span><span class="df">Mass (kg — kilograms)</span></div>
+      <div class="row"><span class="tm">c</span><span class="df">Specific heat capacity (J/kg°C or J/kg K)</span></div>
+      <div class="row"><span class="tm">ΔT</span><span class="df">Change in temperature (°C or K)</span></div>
+    </div>
+    <div>
+      <div class="fbox-sm">c = Q ÷ (m × ΔT)</div>
+      <div class="fbox-sm">m = Q ÷ (c × ΔT)</div>
+      <div class="fbox-sm">ΔT = Q ÷ (m × c)</div>
+      <div class="info" style="margin-top:8px">ΔT = T<sub>final</sub> − T<sub>initial</sub>. Always calculate the temperature <em>change</em>, not just the final temperature.</div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Specific heat capacities — values to know</div>
+<div class="card" style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Substance</th>
+        <th>SHC (J/kg°C)</th>
+        <th>What this means</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Water</strong></td><td>4200</td><td>Needs a lot of energy to heat up — excellent coolant; used in central heating</td></tr>
+      <tr><td>Aluminium</td><td>900</td><td>Heats up quickly — used in cooking pans, radiators</td></tr>
+      <tr><td>Copper</td><td>390</td><td>Very low SHC — good for heat exchangers</td></tr>
+      <tr><td>Iron / Steel</td><td>450</td><td>Low SHC — heats up and cools quickly</td></tr>
+      <tr><td>Air (gas)</td><td>1000</td><td>Low compared to water — gases store less thermal energy per kg</td></tr>
+    </tbody>
+  </table>
+  <div class="info" style="margin-top:10px">Water has an unusually <strong>high</strong> specific heat capacity (4200 J/kg°C). This is why it is used as a coolant in car engines and as the fluid in central heating systems — it can absorb a large amount of thermal energy without its temperature rising much.</div>
+</div>
+
+<div class="st">Particle explanation — why substances differ in SHC</div>
+<div class="card card-teal">
+  <p style="font-size:13px;color:#444;line-height:1.6">Different substances have different specific heat capacities because of the <strong>nature and strength of their intermolecular bonds</strong> and the <strong>mass of their atoms/molecules</strong>. Substances with stronger or more numerous bonds require more energy to increase the average kinetic energy (and therefore temperature) of their particles. Water molecules form hydrogen bonds with neighbouring molecules, which require significant energy to overcome — this gives water its high SHC.</p>
+</div>
+
+<div class="st">Practical — measuring specific heat capacity</div>
+<div class="card card-amber">
+  <span class="bdg bdg-amber">Required practical</span>
+  <div class="g2">
+    <div>
+      <h3 style="margin-bottom:8px">Method</h3>
+      <ol style="font-size:13px;color:#444;margin-left:16px;line-height:1.8">
+        <li>Measure the mass of the material (m) in kg</li>
+        <li>Insulate the block/container to reduce energy losses</li>
+        <li>Heat with an immersion heater connected to a joulemeter (or use V and I to find energy)</li>
+        <li>Record temperature at regular intervals</li>
+        <li>Calculate: c = Q ÷ (m × ΔT)</li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Energy from electrical supply</h3>
+      <div class="fbox-sm">Q = V × I × t</div>
+      <div class="row"><span class="tm">V</span><span class="df">Voltage (V)</span></div>
+      <div class="row"><span class="tm">I</span><span class="df">Current (A)</span></div>
+      <div class="row"><span class="tm">t</span><span class="df">Time (s)</span></div>
+      <div class="warn">Experimental values of c are usually <em>higher</em> than accepted values because energy is lost to the surroundings (heating the container, air, etc).</div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Thermal energy stores and heat transfer</div>
+<div class="card card-purple">
+  <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:8px">The thermal energy stored in a substance depends on its <strong>mass</strong>, its <strong>specific heat capacity</strong> and its <strong>temperature</strong>. A large mass of water can store a huge amount of thermal energy — this is why the sea warms up and cools down more slowly than the land (the sea has a much greater thermal energy store).</p>
+  <div class="g2">
+    <div>
+      <div class="success">Higher SHC → more energy needed to raise temperature → substance heats up more <strong>slowly</strong> and cools down more <strong>slowly</strong>.</div>
+    </div>
+    <div>
+      <div class="amber-box">Lower SHC → less energy needed → substance heats up more <strong>quickly</strong> and cools down more <strong>quickly</strong>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Key equations — specific heat capacity</div>
+<div class="card">
+  <div class="g3">
+    <div style="text-align:center">
+      <div class="fbox" style="font-size:15px">Q = mcΔT</div>
+      <p style="font-size:12px;color:#666;margin-top:4px">Energy transferred<br>Q in J, m in kg, c in J/kg°C, ΔT in °C</p>
+    </div>
+    <div style="text-align:center">
+      <div class="fbox" style="font-size:15px">c = Q ÷ (mΔT)</div>
+      <p style="font-size:12px;color:#666;margin-top:4px">Finding SHC<br>c in J/kg°C</p>
+    </div>
+    <div style="text-align:center">
+      <div class="fbox" style="font-size:15px">Q = VIt</div>
+      <p style="font-size:12px;color:#666;margin-top:4px">Electrical energy input<br>Q in J, V in V, I in A, t in s</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ─────────────────── PART 2: BOYLE'S LAW ─────────────── -->
+<div class="topic-banner"><span class="dot dot-teal"></span>Part 2 — Boyle's Law</div>
+
+<div class="st">Boyle's Law — statement and equation</div>
+<div class="card card-teal">
+  <span class="bdg bdg-teal">Boyle's Law</span>
+  <p style="font-size:14px;color:#444;line-height:1.6;margin-bottom:10px"><em>"For a fixed mass of gas at <strong>constant temperature</strong>, the pressure of the gas is inversely proportional to its volume."</em></p>
+  <div class="g2">
+    <div>
+      <div class="fbox" style="font-size:20px">P₁V₁ = P₂V₂</div>
+      <div class="row" style="margin-top:6px"><span class="tm">P₁</span><span class="df">Initial pressure (Pa or kPa)</span></div>
+      <div class="row"><span class="tm">V₁</span><span class="df">Initial volume (m³ or cm³)</span></div>
+      <div class="row"><span class="tm">P₂</span><span class="df">New pressure (same units as P₁)</span></div>
+      <div class="row"><span class="tm">V₂</span><span class="df">New volume (same units as V₁)</span></div>
+    </div>
+    <div>
+      <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:8px">The relationship means:</p>
+      <div class="success">Pressure <strong>doubles</strong> → volume <strong>halves</strong></div>
+      <div class="warn" style="margin-top:8px">Pressure <strong>halves</strong> → volume <strong>doubles</strong></div>
+      <div class="info" style="margin-top:8px">Temperature must be <strong>constant</strong> (isothermal process). The amount of gas (number of molecules) must also be fixed.</div>
+    </div>
+  </div>
+</div>
+
+<div class="st">Particle explanation — why Boyle's Law works</div>
+<div class="card card-blue">
+  <span class="bdg bdg-blue">Kinetic particle theory</span>
+  <div class="g2">
+    <div>
+      <h3 style="margin-bottom:8px">Decreasing volume (compressing)</h3>
+      <p style="font-size:13px;color:#444;line-height:1.6">If the volume of a gas decreases at constant temperature, the <strong>same number of particles</strong> are now confined in a <strong>smaller space</strong>. The particles collide with the container walls <strong>more frequently</strong>. Each collision still has the same force (temperature is constant → same average KE). More frequent collisions per unit area = <strong>higher pressure</strong>.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:8px">Increasing volume (expanding)</h3>
+      <p style="font-size:13px;color:#444;line-height:1.6">If the volume increases at constant temperature, particles travel <strong>further between collisions</strong> with the walls. Collisions with the walls are <strong>less frequent</strong>. Fewer collisions per unit area = <strong>lower pressure</strong>.</p>
+    </div>
+  </div>
+  <div class="amber-box" style="margin-top:10px">Temperature constant → average speed of particles unchanged → each collision has the same force. Only the <strong>frequency</strong> of collisions changes.</div>
+</div>
+
+<div class="st">Graphs — Boyle's Law</div>
+<div class="card">
+  <div class="g3">
+    <div style="text-align:center">
+      <svg viewBox="0 0 140 120" width="100%" style="max-width:140px;display:block;margin:0 auto">
+        <line x1="15" y1="105" x2="130" y2="105" stroke="#999" stroke-width="1.5"/>
+        <line x1="15" y1="105" x2="15" y2="10" stroke="#999" stroke-width="1.5"/>
+        <path d="M20,15 Q40,25 60,45 Q80,65 100,80 Q115,90 128,98" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+        <text x="72" y="116" font-size="11" fill="#555" text-anchor="middle" font-family="system-ui,sans-serif">Volume (V)</text>
+        <text x="8" y="60" font-size="11" fill="#555" text-anchor="middle" font-family="system-ui,sans-serif" transform="rotate(-90,8,60)">Pressure (P)</text>
+        <text x="72" y="8" font-size="10" fill="#1e40af" text-anchor="middle" font-family="system-ui,sans-serif">P vs V</text>
+      </svg>
+      <p style="font-size:12px;color:#666;margin-top:6px">Hyperbola (inverse)<br>P ∝ 1/V</p>
+    </div>
+    <div style="text-align:center">
+      <svg viewBox="0 0 140 120" width="100%" style="max-width:140px;display:block;margin:0 auto">
+        <line x1="15" y1="105" x2="130" y2="105" stroke="#999" stroke-width="1.5"/>
+        <line x1="15" y1="105" x2="15" y2="10" stroke="#999" stroke-width="1.5"/>
+        <line x1="18" y1="15" x2="128" y2="100" stroke="#14b8a6" stroke-width="2.5"/>
+        <text x="72" y="116" font-size="11" fill="#555" text-anchor="middle" font-family="system-ui,sans-serif">1/V</text>
+        <text x="8" y="60" font-size="11" fill="#555" text-anchor="middle" font-family="system-ui,sans-serif" transform="rotate(-90,8,60)">Pressure (P)</text>
+        <text x="72" y="8" font-size="10" fill="#0f766e" text-anchor="middle" font-family="system-ui,sans-serif">P vs 1/V</text>
+      </svg>
+      <p style="font-size:12px;color:#666;margin-top:6px">Straight line through origin<br>Confirms P ∝ 1/V</p>
+    </div>
+    <div style="text-align:center">
+      <svg viewBox="0 0 140 120" width="100%" style="max-width:140px;display:block;margin:0 auto">
+        <line x1="15" y1="105" x2="130" y2="105" stroke="#999" stroke-width="1.5"/>
+        <line x1="15" y1="105" x2="15" y2="10" stroke="#999" stroke-width="1.5"/>
+        <!-- hyperbola for PV = const -->
+        <path d="M20,20 Q50,20 80,45 Q100,62 128,100" stroke="#8b5cf6" stroke-width="2.5" fill="none"/>
+        <line x1="18" y1="20" x2="128" y2="20" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="72" y="116" font-size="11" fill="#555" text-anchor="middle" font-family="system-ui,sans-serif">Volume (V)</text>
+        <text x="8" y="60" font-size="11" fill="#555" text-anchor="middle" font-family="system-ui,sans-serif" transform="rotate(-90,8,60)">PV</text>
+        <text x="72" y="8" font-size="10" fill="#6d28d9" text-anchor="middle" font-family="system-ui,sans-serif">PV vs V</text>
+      </svg>
+      <p style="font-size:12px;color:#666;margin-top:6px">Horizontal line<br>PV = constant</p>
+    </div>
+  </div>
+</div>
+
+<div class="st">Conditions for Boyle's Law</div>
+<div class="card card-red">
+  <span class="bdg bdg-red">Must be constant</span>
+  <div class="g2">
+    <div>
+      <div class="row"><span class="tm">Temperature</span><span class="df">Must remain <strong>constant</strong> throughout. If temperature changes, use the combined gas law instead.</span></div>
+      <div class="row"><span class="tm">Mass of gas</span><span class="df">Fixed number of gas molecules — no gas escapes or is added.</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="tm">Units</span><span class="df">Pressure units must match on both sides (both Pa, or both kPa). Volume units must match (both m³ or both cm³).</span></div>
+      <div class="row"><span class="tm">Temperature</span><span class="df">Does <strong>not</strong> need to be converted to Kelvin for Boyle's Law because T is constant and cancels.</span></div>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:10px">⚠ Boyle's Law only — temperature does NOT need converting to Kelvin because it is constant and cancels out of the equation. For Charles' Law or the combined gas law, you MUST convert to Kelvin.</div>
+</div>
+
+<div class="st">Worked example — Boyle's Law</div>
+<div class="card card-green">
+  <span class="bdg bdg-green">Step-by-step</span>
+  <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:10px"><strong>Question:</strong> A gas has a pressure of 150 kPa and a volume of 4.0 m³ at constant temperature. The volume is compressed to 1.5 m³. Calculate the new pressure.</p>
+  <div class="g2">
+    <div>
+      <p style="font-size:13px;color:#444;line-height:1.8"><strong>Step 1</strong> — Write down known values:<br>P₁ = 150 kPa, V₁ = 4.0 m³, V₂ = 1.5 m³</p>
+      <p style="font-size:13px;color:#444;line-height:1.8;margin-top:6px"><strong>Step 2</strong> — Write the equation:<br>P₁V₁ = P₂V₂</p>
+    </div>
+    <div>
+      <p style="font-size:13px;color:#444;line-height:1.8"><strong>Step 3</strong> — Rearrange:<br>P₂ = P₁V₁ ÷ V₂</p>
+      <p style="font-size:13px;color:#444;line-height:1.8;margin-top:6px"><strong>Step 4</strong> — Substitute and calculate:<br>P₂ = 150 × 4.0 ÷ 1.5 = <strong>400 kPa</strong></p>
+    </div>
+  </div>
+  <div class="success" style="margin-top:10px">Check: volume decreased (4.0 → 1.5 m³), so pressure must increase (150 → 400 kPa). ✓ This makes sense.</div>
+</div>
+
+<div class="st">Comparing the two laws — overview</div>
+<div class="card" style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th style="color:#1e40af">Specific Heat Capacity</th>
+        <th style="color:#0f766e">Boyle's Law</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Topic area</strong></td><td>Thermal energy storage</td><td>Gas behaviour</td></tr>
+      <tr><td><strong>Key equation</strong></td><td>Q = mcΔT</td><td>P₁V₁ = P₂V₂</td></tr>
+      <tr><td><strong>Units of focus</strong></td><td>J, kg, J/kg°C, °C</td><td>Pa (or kPa), m³ (or cm³)</td></div></tr>
+      <tr><td><strong>What is constant?</strong></td><td>The substance (fixed c)</td><td>Temperature and mass of gas</td></tr>
+      <tr><td><strong>Relationship</strong></td><td>Q directly proportional to m, c and ΔT</td><td>P inversely proportional to V</td></tr>
+      <tr><td><strong>Graph shape</strong></td><td>Q vs ΔT: straight line through origin</td><td>P vs V: hyperbola; P vs 1/V: straight line</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="text-align:center;margin-top:24px">
+  <button class="ab" onclick="sp('sa')">Go to Self-Assessment →</button>
+</div>
+</div>
+
+<!-- ══════════════════════════ SELF ASSESSMENT ═══════════════════ -->
+<div class="pg" id="pg-sa">
+<h1>Self-Assessment</h1>
+<p class="subtitle">Rate your confidence honestly: Green = confident · Amber = unsure · Red = not yet learned</p>
+<div id="sa-wrap"></div>
+<div style="text-align:center;margin-top:18px">
+  <button class="ab" onclick="sp('dq')">Diagnostic Questions →</button>
+</div>
+</div>
+
+<!-- ══════════════════════════ DIAGNOSTIC ════════════════════════ -->
+<div class="pg" id="pg-dq">
+<h1>Diagnostic Questions</h1>
+<p class="subtitle">Select your answer for instant feedback and a full explanation. 14 questions across both topics.</p>
+<div id="dq-wrap"></div>
+<div style="text-align:center;margin-top:18px">
+  <button class="ab" onclick="sp('cq')">Calculation Practice →</button>
+</div>
+</div>
+
+<!-- ══════════════════════════ CALCULATIONS ══════════════════════ -->
+<div class="pg" id="pg-cq">
+<h1>Calculation Practice</h1>
+<p class="subtitle">Show working on paper first, then type your numerical answer. 10 questions across both topics.</p>
+<div id="cq-wrap"></div>
+<div style="text-align:center;margin-top:18px">
+  <button class="ab" onclick="bs();sp('sm')">View My Summary →</button>
+</div>
+</div>
+
+<!-- ══════════════════════════ SUMMARY ═══════════════════════════ -->
+<div class="pg" id="pg-sm">
+<h1>My Summary</h1>
+<p class="subtitle">Based on your self-assessment ratings and question responses</p>
+<div id="sm-wrap"></div>
+</div>
+
+</div>
+
+<script>
+var SA=[
+  {id:'s1',tp:'SHC — definition',tx:'I can define specific heat capacity as the energy needed to raise the temperature of 1 kg of a substance by 1 °C, and state its unit (J/kg°C).'},
+  {id:'s2',tp:'SHC — equation',tx:'I can state and apply Q = mcΔT, rearranging to find any unknown (Q, m, c or ΔT).'},
+  {id:'s3',tp:'SHC — values',tx:'I can recall that water has a high SHC (~4200 J/kg°C) and explain why this makes it useful as a coolant.'},
+  {id:'s4',tp:'SHC — practical',tx:'I can describe how to measure SHC using an electrical heater and explain why experimental values tend to be higher than accepted values.'},
+  {id:'s5',tp:'SHC — particle explanation',tx:'I can explain why different substances have different specific heat capacities in terms of their particle bonding and atomic mass.'},
+  {id:'s6',tp:'SHC — thermal stores',tx:'I can compare thermal energy stores of different materials using Q = mcΔT, and explain why water heats/cools more slowly than metals.'},
+  {id:'s7',tp:"Boyle's Law — statement",tx:"I can state Boyle's Law: at constant temperature, the pressure of a fixed mass of gas is inversely proportional to its volume."},
+  {id:'s8',tp:"Boyle's Law — equation",tx:'I can apply P₁V₁ = P₂V₂ to calculate an unknown pressure or volume, and ensure units are consistent on both sides.'},
+  {id:'s9',tp:"Boyle's Law — particle explanation",tx:"I can explain Boyle's Law using kinetic particle theory: compressing a gas increases collision frequency with the walls, increasing pressure."},
+  {id:'s10',tp:"Boyle's Law — graphs",tx:'I can sketch and interpret the P vs V graph (hyperbola) and the P vs 1/V graph (straight line through origin) for Boyle\'s Law.'},
+  {id:'s11',tp:"Boyle's Law — conditions",tx:"I can state the conditions required for Boyle's Law (constant temperature, fixed mass of gas) and know that units must be consistent."},
+  {id:'s12',tp:'Both topics — comparing',tx:'I can distinguish between the two topics: SHC concerns energy storage in materials; Boyle\'s Law concerns gas pressure and volume at constant T.'}
+];
+
+var DQ=[
+  {id:'d1',tp:'SHC — definition',
+   q:'Which of the following correctly defines specific heat capacity?',
+   os:['The total energy stored in a substance','The energy required to melt 1 kg of a substance','The energy required to raise the temperature of 1 kg of a substance by 1 °C','The temperature change caused by adding 1 J of energy to 1 kg'],
+   c:2,ex:'Specific heat capacity (c) is the energy needed to raise 1 kg of a substance by 1 °C (or 1 K). Its unit is J/kg°C.'},
+  {id:'d2',tp:'SHC — equation',
+   q:'A 2 kg block of aluminium (c = 900 J/kg°C) is heated from 20 °C to 70 °C. How much energy is transferred?',
+   os:['45 000 J','90 000 J','1800 J','126 000 J'],
+   c:1,ex:'Q = mcΔT = 2 × 900 × (70−20) = 2 × 900 × 50 = 90 000 J. Remember ΔT is the change in temperature (70−20 = 50 °C).'},
+  {id:'d3',tp:'SHC — water',
+   q:'Water has a higher specific heat capacity than most metals. What does this mean in practice?',
+   os:['Water reaches higher temperatures than metals when heated','Water requires more energy to raise its temperature by 1 °C per kg than most metals do','Water stores less energy per kg than metals','Water can only be heated by conduction'],
+   c:1,ex:'A high SHC means more energy is needed per kg per °C. Water (4200 J/kg°C) needs far more energy to reach the same temperature rise than copper (390 J/kg°C). This makes water an excellent coolant and heat store.'},
+  {id:'d4',tp:'SHC — practical',
+   q:'In a SHC experiment, a student heats a metal block with an electrical heater and measures temperature rise. The calculated value of c is higher than the accepted value. Why?',
+   os:['The heater was too powerful','Some energy was lost to the surroundings (container, air) so not all energy went into heating the metal','The student used the wrong equation','The mass of the block was measured incorrectly'],
+   c:1,ex:'In real experiments, not all the electrical energy goes into the metal block — some heats the container, thermometer and surrounding air. This means Q appears larger than it should be for the observed ΔT, giving a calculated c that is too high.'},
+  {id:'d5',tp:'SHC — rearranging',
+   q:'3150 J of energy raises the temperature of 0.5 kg of a liquid by 3 °C. What is the specific heat capacity of the liquid?',
+   os:['2100 J/kg°C','6300 J/kg°C','1050 J/kg°C','525 J/kg°C'],
+   c:0,ex:'c = Q ÷ (m × ΔT) = 3150 ÷ (0.5 × 3) = 3150 ÷ 1.5 = 2100 J/kg°C.'},
+  {id:'d6',tp:'SHC — thermal stores',
+   q:'Object A (mass 3 kg, c = 500 J/kg°C) and Object B (mass 3 kg, c = 2000 J/kg°C) both start at 20 °C and receive 6000 J of energy. Which reaches a higher final temperature?',
+   os:['Object B','Object A','They reach the same temperature','Cannot be determined'],
+   c:1,ex:'ΔT = Q ÷ (mc). Object A: ΔT = 6000 ÷ (3×500) = 4 °C → 24 °C. Object B: ΔT = 6000 ÷ (3×2000) = 1 °C → 21 °C. Lower SHC means greater temperature rise for the same energy — Object A reaches a higher temperature.'},
+  {id:'d7',tp:"Boyle's Law — statement",
+   q:"Which statement correctly describes Boyle's Law?",
+   os:['At constant pressure, the volume of a gas is directly proportional to its absolute temperature','At constant temperature, the pressure of a fixed mass of gas is inversely proportional to its volume','At constant volume, pressure is directly proportional to temperature','Pressure multiplied by temperature is constant for a fixed mass of gas'],
+   c:1,ex:"Boyle's Law: at constant temperature, P ∝ 1/V for a fixed mass of gas. Equivalently, PV = constant. Do not confuse with Charles' Law (V ∝ T at constant P) or the Pressure Law (P ∝ T at constant V)."},
+  {id:'d8',tp:"Boyle's Law — calculation",
+   q:'A gas has a pressure of 200 kPa and a volume of 3.0 m³ at constant temperature. The volume is changed to 6.0 m³. What is the new pressure?',
+   os:['400 kPa','100 kPa','200 kPa','600 kPa'],
+   c:1,ex:'P₁V₁ = P₂V₂ → P₂ = P₁V₁ ÷ V₂ = 200 × 3.0 ÷ 6.0 = 100 kPa. Volume doubled, so pressure halved (inverse relationship).'},
+  {id:'d9',tp:"Boyle's Law — particle explanation",
+   q:"A gas is compressed into a smaller volume at constant temperature. Why does pressure increase?",
+   os:['The particles move faster because they are warmer','The particles become larger and collide harder','The same number of particles collide with the walls more frequently in the smaller space','More gas particles are added when it is compressed'],
+   c:2,ex:'At constant temperature, average particle speed is unchanged. In a smaller volume, particles travel less distance before hitting the walls, so collisions with the walls are more frequent. More collisions per unit area per second = higher pressure.'},
+  {id:'d10',tp:"Boyle's Law — graph",
+   q:"Which graph correctly shows the relationship between pressure and volume for a fixed mass of gas at constant temperature?",
+   os:['A straight line through the origin','A horizontal line','A hyperbola (curve that approaches but never touches the axes)','A straight line with a positive y-intercept'],
+   c:2,ex:"The P vs V graph is a hyperbola because P ∝ 1/V. If you plot P against 1/V, you get a straight line through the origin. The PV product is constant at all points on the curve."},
+  {id:'d11',tp:"Boyle's Law — conditions",
+   q:"Which conditions must be satisfied for Boyle's Law to apply?",
+   os:['Temperature must increase as pressure increases','Temperature and the mass of gas must both remain constant','Volume must remain constant','Pressure must be measured in pascals only'],
+   c:1,ex:"Boyle's Law requires: (1) constant temperature (isothermal), and (2) a fixed mass of gas (no molecules added or removed). Units of pressure and volume must be consistent but can be any valid unit."},
+  {id:'d12',tp:"Boyle's Law — find volume",
+   q:"A gas occupies 500 cm³ at 150 kPa. The pressure increases to 250 kPa at constant temperature. What is the new volume?",
+   os:['833 cm³','300 cm³','750 cm³','200 cm³'],
+   c:1,ex:'P₁V₁ = P₂V₂ → V₂ = P₁V₁ ÷ P₂ = 150 × 500 ÷ 250 = 300 cm³. Pressure increased (150→250), so volume must decrease (500→300). ✓'},
+  {id:'d13',tp:'SHC — electrical energy',
+   q:'An immersion heater operates at 12 V and 4 A for 5 minutes. How much energy does it transfer?',
+   os:['240 J','14 400 J','288 J','60 J'],
+   c:1,ex:'Q = VIt = 12 × 4 × (5 × 60) = 12 × 4 × 300 = 14 400 J. Remember to convert minutes to seconds: 5 min = 300 s.'},
+  {id:'d14',tp:"Boyle's Law — units",
+   q:"In a Boyle's Law calculation, a student uses P₁ = 100 kPa and P₂ in Pa. What is wrong?",
+   os:['Nothing is wrong — kPa and Pa can be mixed','The units of pressure must be the same on both sides of P₁V₁ = P₂V₂','Pressure must always be in Pa for Boyle\'s Law','You must convert pressure to atm before using the equation'],
+   c:1,ex:"In P₁V₁ = P₂V₂, the units of pressure must be consistent — both Pa or both kPa. Mixing units gives a wrong answer. Similarly, volume units must match (both m³ or both cm³)."}
+];
+
+var CQ=[
+  {id:'c1',tp:'SHC — find Q',
+   q:'Calculate the energy needed to heat 3 kg of water (c = 4200 J/kg°C) from 20 °C to 100 °C.',
+   ans:1008000,tol:100,unit:'J',wk:'Q = mcΔT = 3 × 4200 × (100−20) = 3 × 4200 × 80 = 1 008 000 J'},
+  {id:'c2',tp:'SHC — find c',
+   q:'4500 J of energy raises the temperature of 2 kg of a metal by 5 °C. Calculate the specific heat capacity of the metal.',
+   ans:450,tol:1,unit:'J/kg°C',wk:'c = Q ÷ (mΔT) = 4500 ÷ (2 × 5) = 4500 ÷ 10 = 450 J/kg°C'},
+  {id:'c3',tp:'SHC — find ΔT',
+   q:'12 600 J of energy is supplied to 0.5 kg of aluminium (c = 900 J/kg°C). Calculate the temperature rise.',
+   ans:28,tol:0.5,unit:'°C',wk:'ΔT = Q ÷ (mc) = 12600 ÷ (0.5 × 900) = 12600 ÷ 450 = 28 °C'},
+  {id:'c4',tp:'SHC — find mass',
+   q:'How much water (c = 4200 J/kg°C) can be heated from 25 °C to 85 °C using 504 000 J of energy?',
+   ans:2,tol:0.05,unit:'kg',wk:'m = Q ÷ (cΔT) = 504000 ÷ (4200 × 60) = 504000 ÷ 252000 = 2 kg'},
+  {id:'c5',tp:'SHC — electrical energy',
+   q:'A heater runs at 230 V and 3 A for 10 minutes. How much energy does it supply? Give your answer in joules.',
+   ans:414000,tol:100,unit:'J',wk:'Q = VIt = 230 × 3 × (10 × 60) = 230 × 3 × 600 = 414 000 J'},
+  {id:'c6',tp:"Boyle's Law — find P",
+   q:'A gas has a pressure of 100 kPa and a volume of 8.0 m³. The volume is compressed to 2.0 m³ at constant temperature. Calculate the new pressure in kPa.',
+   ans:400,tol:1,unit:'kPa',wk:'P₂ = P₁V₁ ÷ V₂ = 100 × 8.0 ÷ 2.0 = 400 kPa'},
+  {id:'c7',tp:"Boyle's Law — find V",
+   q:'A gas occupies 600 cm³ at a pressure of 250 kPa. The pressure is reduced to 100 kPa at constant temperature. Calculate the new volume in cm³.',
+   ans:1500,tol:1,unit:'cm³',wk:'V₂ = P₁V₁ ÷ P₂ = 250 × 600 ÷ 100 = 1500 cm³'},
+  {id:'c8',tp:"Boyle's Law — find P from Pa",
+   q:'A gas at 200 000 Pa occupies 0.5 m³. It is compressed to 0.2 m³ at constant temperature. Calculate the new pressure in Pa.',
+   ans:500000,tol:100,unit:'Pa',wk:'P₂ = P₁V₁ ÷ V₂ = 200000 × 0.5 ÷ 0.2 = 500 000 Pa'},
+  {id:'c9',tp:"Boyle's Law — find initial V",
+   q:'After compression, a gas has a pressure of 600 kPa and a volume of 2.0 m³. Before compression, its pressure was 200 kPa. What was its original volume in m³?',
+   ans:6,tol:0.1,unit:'m³',wk:'V₁ = P₂V₂ ÷ P₁ = 600 × 2.0 ÷ 200 = 6.0 m³'},
+  {id:'c10',tp:'SHC — compare materials',
+   q:'A 1 kg copper block (c = 390 J/kg°C) receives 1950 J of energy. Calculate the temperature rise in °C.',
+   ans:5,tol:0.1,unit:'°C',wk:'ΔT = Q ÷ (mc) = 1950 ÷ (1 × 390) = 5 °C'}
+];
+
+var ss={},ds={},cs={};
+
+function sp(id){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('on')});
+  document.getElementById('pg-'+id).classList.add('on');
+  var m={ko:0,sa:1,dq:2,cq:3,sm:4};
+  document.querySelectorAll('.nb')[m[id]].classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function bSA(){
+  var c=document.getElementById('sa-wrap');c.innerHTML='';
+  SA.forEach(function(s){
+    var d=document.createElement('div');d.className='si';
+    d.innerHTML='<p class="ss"><strong style="font-size:12px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.05em">'+s.tp+'</strong><br><br>'+s.tx+'</p>'
+      +'<div class="sbs">'
+      +'<button class="sb" onclick="setSA(\''+s.id+'\',\'g\',this)">✓ Confident</button>'
+      +'<button class="sb" onclick="setSA(\''+s.id+'\',\'a\',this)">~ Unsure</button>'
+      +'<button class="sb" onclick="setSA(\''+s.id+'\',\'r\',this)">✗ Not yet</button>'
+      +'</div>';
+    c.appendChild(d);
+  });
+}
+
+function setSA(id,v,btn){
+  ss[id]=v;
+  btn.parentElement.querySelectorAll('button').forEach(function(b){b.className='sb'});
+  btn.classList.add(v==='g'?'sg':v==='a'?'sam':'sr');
+}
+
+function bDQ(){
+  var c=document.getElementById('dq-wrap');c.innerHTML='';
+  DQ.forEach(function(q,i){
+    var d=document.createElement('div');d.className='qb';
+    var tag=i<7?'Specific Heat Capacity':'Boyle\'s Law';
+    var h='<p style="font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">'
+      +q.tp+' · Q'+(i+1)+' of '+DQ.length+'</p>'
+      +'<p class="qt">'+q.q+'</p>';
+    q.os.forEach(function(o,j){
+      h+='<button class="ob" onclick="chkD(\''+q.id+'\','+j+','+q.c+',this,\'fb-'+q.id+'\')">'+String.fromCharCode(65+j)+') '+o+'</button>';
+    });
+    h+='<div class="fb" id="fb-'+q.id+'"></div>';
+    d.innerHTML=h;c.appendChild(d);
+  });
+}
+
+function chkD(qid,ch,co,btn,fbid){
+  btn.parentElement.querySelectorAll('.ob').forEach(function(b){b.disabled=true});
+  var fb=document.getElementById(fbid);fb.classList.add('on');
+  var q=DQ.filter(function(x){return x.id===qid})[0];
+  if(ch===co){
+    btn.classList.add('oc');fb.className='fb on fbc';
+    fb.innerHTML='<strong>Correct!</strong> '+q.ex;ds[qid]=true;
+  } else {
+    btn.classList.add('ow');
+    btn.parentElement.querySelectorAll('.ob')[co].classList.add('orc');
+    fb.className='fb on fbw';
+    fb.innerHTML='<strong>Incorrect.</strong> '+q.ex;ds[qid]=false;
+  }
+}
+
+function bCQ(){
+  var c=document.getElementById('cq-wrap');c.innerHTML='';
+  CQ.forEach(function(q,i){
+    var d=document.createElement('div');d.className='card';d.style.marginBottom='14px';
+    d.innerHTML='<p style="font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">'+q.tp+' · Q'+(i+1)+' of '+CQ.length+'</p>'
+      +'<p style="font-size:14px;margin-bottom:10px;line-height:1.55">'+q.q+'</p>'
+      +'<p style="font-size:12px;color:#888;margin-bottom:2px">Answer in '+q.unit+'</p>'
+      +'<input class="ci" type="number" id="ci-'+q.id+'" placeholder="Type your numerical answer..." step="any"/>'
+      +'<button class="ckb" onclick="chkC(\''+q.id+'\','+q.ans+','+q.tol+',\'cf-'+q.id+'\')">Check answer</button>'
+      +'<div class="fb" id="cf-'+q.id+'"></div>';
+    c.appendChild(d);
+  });
+}
+
+function chkC(id,ans,tol,fbid){
+  var inp=document.getElementById('ci-'+id);
+  var v=parseFloat(inp.value);
+  var fb=document.getElementById(fbid);fb.classList.add('on');
+  if(isNaN(v)){fb.className='fb on fbw';fb.textContent='Please enter a numerical answer.';return;}
+  inp.disabled=true;
+  var q=CQ.filter(function(x){return x.id===id})[0];
+  if(Math.abs(v-ans)<=tol){
+    fb.className='fb on fbc';
+    fb.innerHTML='<strong>Correct!</strong> Working: '+q.wk;cs[id]=true;
+  } else {
+    fb.className='fb on fbw';
+    fb.innerHTML='<strong>Not quite.</strong> The correct answer is <strong>'+ans+' '+q.unit+'</strong>. Working: '+q.wk;cs[id]=false;
+  }
+}
+
+function bs(){
+  var dT=DQ.length,dR=Object.values(ds).filter(function(v){return v}).length;
+  var cT=CQ.length,cR=Object.values(cs).filter(function(v){return v}).length;
+  var tot=dT+cT,right=dR+cR;
+  var pct=tot>0?Math.round(right/tot*100):0;
+  var saG=Object.values(ss).filter(function(v){return v==='g'}).length;
+  var saA=Object.values(ss).filter(function(v){return v==='a'}).length;
+  var saR=Object.values(ss).filter(function(v){return v==='r'}).length;
+  var col=pct>=70?'#166534':pct>=50?'#92400e':'#991b1b';
+  var bg=pct>=70?'#dcfce7':pct>=50?'#fef3c7':'#fee2e2';
+  var lbl=pct>=70?'Great work! Keep it up.':pct>=50?'Good progress — keep revising.':'Needs more revision — use the KO to review.';
+
+  var topics=[
+    {lb:'SHC — definition and units',si:['s1'],di:['d1'],ci:[]},
+    {lb:'SHC — applying Q = mcΔT',si:['s2'],di:['d2','d5'],ci:['c1','c2','c3','c4','c10']},
+    {lb:'SHC — water and thermal stores',si:['s3','s6'],di:['d3','d6'],ci:[]},
+    {lb:'SHC — practical and energy losses',si:['s4'],di:['d4'],ci:[]},
+    {lb:'SHC — electrical energy Q = VIt',si:['s4'],di:['d13'],ci:['c5']},
+    {lb:"Boyle's Law — statement and conditions",si:['s7','s11'],di:['d7','d11','d14'],ci:[]},
+    {lb:"Boyle's Law — applying P₁V₁ = P₂V₂",si:['s8'],di:['d8','d12'],ci:['c6','c7','c8','c9']},
+    {lb:"Boyle's Law — particle explanation",si:['s9'],di:['d9'],ci:[]},
+    {lb:"Boyle's Law — graphs",si:['s10'],di:['d10'],ci:[]}
+  ];
+
+  var rows='';var strong=[];var weak=[];
+  topics.forEach(function(t){
+    var seen={};var qr=[];
+    t.di.forEach(function(id){if(!seen[id]&&ds[id]!==undefined){seen[id]=1;qr.push(ds[id])}});
+    t.ci.forEach(function(id){if(!seen[id]&&cs[id]!==undefined){seen[id]=1;qr.push(cs[id])}});
+    var qp=qr.length?qr.filter(function(v){return v}).length/qr.length:null;
+    var sv=t.si.map(function(id){return ss[id]}).filter(Boolean);
+    var st,pc;
+    if(qp!==null){
+      if(qp>=0.75){st='Strong';pc='pig';}
+      else if(qp>=0.5){st='Developing';pc='pia';}
+      else{st='Needs work';pc='pir';}
+    } else if(sv.length&&sv.every(function(v){return v==='g'})){st='Self-confident';pc='pig';}
+    else if(sv.some(function(v){return v==='r'})){st='Needs work';pc='pir';}
+    else{st='Not yet assessed';pc='pia';}
+    rows+='<div class="tr2"><span style="font-size:14px">'+t.lb+'</span><span class="pill '+pc+'">'+st+'</span></div>';
+    if(st==='Strong'||st==='Self-confident')strong.push(t.lb);
+    if(st==='Needs work')weak.push(t.lb);
+  });
+
+  var html='<div class="g3" style="margin-bottom:16px">'
+    +'<div class="stat-card"><div class="stat-label">Questions correct</div><div class="stat-val">'+right+'/'+tot+'</div></div>'
+    +'<div class="stat-card"><div class="stat-label">Overall score</div><div class="stat-val" style="color:'+col+'">'+pct+'%</div></div>'
+    +'<div class="stat-card" style="background:'+bg+'"><div class="stat-label">Result</div><div style="font-size:13px;font-weight:600;color:'+col+';margin-top:4px;line-height:1.4">'+lbl+'</div></div>'
+    +'</div>'
+    +'<div class="g3" style="margin-bottom:16px">'
+    +'<div class="stat-card"><div class="stat-label">Self-assessment</div><div style="margin-top:6px">'
+    +'<span class="pill pig" style="display:block;margin-bottom:4px;text-align:center">'+saG+' confident</span>'
+    +'<span class="pill pia" style="display:block;margin-bottom:4px;text-align:center">'+saA+' unsure</span>'
+    +'<span class="pill pir" style="display:block;text-align:center">'+saR+' not yet</span></div></div>'
+    +'<div class="stat-card"><div class="stat-label">Diagnostic MCQ</div><div class="stat-val">'+dR+'/'+dT+'</div></div>'
+    +'<div class="stat-card"><div class="stat-label">Calculations</div><div class="stat-val">'+cR+'/'+cT+'</div></div>'
+    +'</div>'
+    +'<div class="st">Topic-by-topic breakdown</div>'
+    +'<div class="card">'+rows+'</div>';
+
+  if(strong.length){
+    html+='<div class="card card-green" style="margin-top:12px">'
+      +'<h3 style="color:#166534;margin-bottom:6px">Topics you know well</h3>'
+      +'<p style="font-size:13px;color:#444">'+strong.join(' &nbsp;·&nbsp; ')+'</p></div>';
+  }
+  if(weak.length){
+    html+='<div class="card card-red" style="margin-top:12px">'
+      +'<h3 style="color:#991b1b;margin-bottom:6px">Priority areas to revise</h3>'
+      +'<p style="font-size:13px;color:#444">'+weak.join(' &nbsp;·&nbsp; ')+'</p>'
+      +'<p style="font-size:13px;color:#666;margin-top:8px">Return to the Knowledge Organiser, re-read those sections carefully, then retry the questions.</p></div>';
+  }
+  if(!strong.length&&!weak.length&&tot===0){
+    html+='<div class="card card-amber" style="margin-top:12px"><p style="font-size:13px;color:#444">Complete the self-assessment and questions first to see your personalised breakdown.</p></div>';
+  }
+  html+='<div style="text-align:center;margin-top:24px"><button class="ab" onclick="sp(\'ko\')">Review Knowledge Organiser →</button></div>';
+  document.getElementById('sm-wrap').innerHTML=html;
+}
+
+bSA();bDQ();bCQ();
+</script>
+</body>
+</html>
